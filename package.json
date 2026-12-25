@@ -6,6 +6,6 @@
   "scripts": {
     "dev": "npx -y mint@4.3.205 dev --port 3333 --telemetry false",
     "test": "node --test scripts/*.test.mjs && node scripts/check-content.mjs && node scripts/check-images.mjs",
-    "check": "npm test && npx -y mint@4.3.205 broken-links --check-anchors --telemetry false"
+    "check": "npm test && npx -y mint@4.3.205 broken-links --check-anchors --telemetry false && npx -y mint@4.3.205 validate --telemetry false"
   }
 }

@@ -5,7 +5,7 @@ The user guide at <https://www.lexmend.com/docs>. Pages are Markdown (`.mdx`), h
 
 ```bash
 npm run dev     # local preview at http://localhost:3333
-npm run check   # content check and broken-link check
+npm run check   # content, picture, broken-link and build checks
 ```
 
 Search does not work in the local preview unless you run `npx mint login`; it works on the hosted site.
@@ -45,6 +45,12 @@ Each feature page and tutorial opens with a picture of the whole window, then cl
 ## Publishing
 
 Mintlify builds the site from this repository's default branch once the repository is connected to it.
+Every push or merge to `main` publishes; nothing in `.github/` does the publishing.
+
+## Pull requests
+
+`.github/workflows/check.yml` runs `npm run check` on every pull request and push to `main`. On a pull
+request it also screenshots the changed pages: open the run and download **docs-preview**.
 
 First time only, in the Mintlify dashboard: connect this repository, then under **Site > Publishing > Domain**
 enter `www.lexmend.com/docs`. `www.lexmend.com` must pass `/docs`, `/_mintlify`, `/mintlify-assets` and

@@ -35,3 +35,14 @@ img.shot {
   border: 1px solid rgb(127 127 127 / 0.3);
   border-radius: 12px;
 }
+
+/* The quiet line under a page's title that says which languages the feature works in (snippets/works-in.mdx). */
+p.works-in {
+  margin-top: -0.5rem;
+  font-size: 0.8125rem;
+  color: #55605b;
+}
+
+html.dark p.works-in {
+  color: #bcc5c1;
+}

@@ -19,6 +19,12 @@ test("refuses another identity, a missing sign-off and attribution lines", () =>
   assert.equal(commitProblems({ ...good, message: `${good.message}Some-Session: https://claude.ai/code/x\n` }).length, 2);
 });
 
+test("allows the assistant's co-author line in a commit, not in pull request text", () => {
+  const line = "Co-Authored-By: Claude <noreply@anthropic.com>";
+  assert.deepEqual(commitProblems({ ...good, message: `${good.message}${line}\n` }), []);
+  assert.equal(pullRequestProblems("docs: add a page", line).length, 1);
+});
+
 test("reads the pull request's visible text, and allows naming an AI model", () => {
   assert.deepEqual(pullRequestProblems("docs: list the Claude models", "<!-- note -->\nAdds Claude to the model list."), []);
   assert.equal(pullRequestProblems("Update pages", "Generated with a tool").length, 2);

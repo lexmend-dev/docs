@@ -12,6 +12,9 @@ const TITLE = /^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\
 
 const mine = (who) => NAMES.some((name) => who === `${name} <${EMAIL}>`);
 
+// The one credit line a commit message may carry.
+const ASSISTANT = /^co-authored-by: Claude[^<\r\n]* <noreply@anthropic\.com>[ \t]*$/gim;
+
 export function textProblems(text) {
   const problems = [];
   if (/^[ \t]*co-authored-by:/im.test(text)) problems.push("has a co-author line");
@@ -25,7 +28,7 @@ export function textProblems(text) {
 }
 
 export function commitProblems({ author, committer, message, parents }) {
-  const problems = textProblems(message);
+  const problems = textProblems(message.replace(ASSISTANT, ""));
   if (!mine(author)) problems.push("has an author other than the project identity");
   if (!mine(committer) && committer !== GITHUB) problems.push("has a committer other than the project identity");
   if (parents < 2 && !mine(message.match(/^signed-off-by: (.*?)\s*$/im)?.[1])) problems.push("is not signed off");

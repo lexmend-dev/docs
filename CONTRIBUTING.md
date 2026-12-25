@@ -16,7 +16,7 @@ git config user.name dkolmd
 git config user.email dko@lexmend.com
 ```
 
-Then commit with `git commit -s`.
+Then commit with `git commit -s`. A commit an assistant helped write may also carry its `Co-Authored-By` line; no one else's.
 
 ## Public text
 
@@ -25,7 +25,7 @@ A pull request description says only what changed and how it was checked.
 Leave out, in commit messages, pull requests, comments, releases and pages:
 
 - personal names and addresses
-- lines that credit a tool or an assistant
+- lines that credit a tool or an assistant, except that co-author line in a commit message
 - links to private workspaces, chats or sessions
 
 Naming a product or AI model that the documentation is about is fine.

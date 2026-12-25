@@ -30,6 +30,10 @@ Leave out, in commit messages, pull requests, comments, releases and pages:
 
 Naming a product or AI model that the documentation is about is fine.
 
+## Secrets
+
+Never put a key, token or password in a file, commit, pull request or screenshot, not even an expired one; use an obvious placeholder. If one gets out, revoke it first.
+
 ## Checks
 
 ```bash

@@ -18,3 +18,9 @@ test("turns a file into its address", () => {
   assert.equal(route("index.mdx"), "/");
   assert.equal(route("apps/mac.mdx"), "/apps/mac");
 });
+
+test("shows the pages that use a changed snippet, never the snippet itself", () => {
+  const pages = ["a.mdx", "b.mdx", "snippets/note.mdx"];
+  const read = (p) => (p === "a.mdx" ? 'import { Note } from "/snippets/note.mdx";' : "");
+  assert.deepEqual(pagesFor(["snippets/note.mdx"], pages, read), ["a.mdx"]);
+});

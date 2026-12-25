@@ -53,7 +53,7 @@ Don't push to `main`: open a pull request and add it to the merge queue (**Merge
 Mintlify app, which publishes edits from its editor, pushes there directly.
 
 `.github/workflows/check.yml` runs `npm run check` on every pull request, merge queue entry and push to `main`. On a pull
-request it also screenshots the changed pages: open the run and download **docs-preview**.
+request (not in the queue) it also screenshots the changed pages: open the run and download **docs-preview**.
 
 First time only, in the Mintlify dashboard: connect this repository, then under **Site > Publishing > Domain**
 enter `www.lexmend.com/docs`. `www.lexmend.com` must pass `/docs`, `/_mintlify`, `/mintlify-assets` and

@@ -2,20 +2,17 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { commitProblems, pullRequestProblems } from "./check-contribution.mjs";
 
-const me = "dkolmd <dko@lexmend.com>";
-const good = { author: me, committer: me, parents: 1, message: `docs: add a page\n\nSigned-off-by: ${me}\n` };
+const signOff = "Signed-off-by: Sam Example <sam@example.com>";
+const good = { parents: 1, message: `docs: add a page\n\n${signOff}\n` };
 
-test("accepts a signed-off commit by the project identity, and a merge made by GitHub", () => {
+test("accepts a signed-off commit, and a merge commit without a sign-off", () => {
   assert.deepEqual(commitProblems(good), []);
-  const merge = { ...good, author: "DKO <dko@lexmend.com>", committer: "GitHub <noreply@github.com>", parents: 2, message: "Merge pull request #1" };
-  assert.deepEqual(commitProblems(merge), []);
+  assert.deepEqual(commitProblems({ parents: 2, message: "Merge pull request #1" }), []);
 });
 
-test("refuses another identity, a missing sign-off and attribution lines", () => {
-  const other = "Sam Example <sam@example.com>";
-  assert.equal(commitProblems({ ...good, author: other }).length, 1);
+test("refuses a missing sign-off and attribution lines", () => {
   assert.equal(commitProblems({ ...good, message: "docs: add a page" }).length, 1);
-  assert.equal(commitProblems({ ...good, message: `${good.message}Co-Authored-By: ${other}\n` }).length, 1);
+  assert.equal(commitProblems({ ...good, message: `${good.message}Co-Authored-By: Sam Example <sam@example.com>\n` }).length, 1);
   assert.equal(commitProblems({ ...good, message: `${good.message}Some-Session: https://claude.ai/code/x\n` }).length, 2);
 });
 

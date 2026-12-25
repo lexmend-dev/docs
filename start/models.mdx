@@ -1,0 +1,86 @@
+---
+title: Choose an AI model
+description: Lexmend hosted, your own API key, or a model that runs on your computer.
+---
+
+Choose in **Settings → Model**. You have three kinds of choice.
+
+<img className="shot block dark:hidden" src="/images/start/model-window-light.png" width="1040" height="650" alt="Settings, Model, with a local model chosen" />
+<img className="shot hidden dark:block" src="/images/start/model-window-dark.png" width="1040" height="650" alt="Settings, Model, with a local model chosen" />
+
+| Choice | Needs | Where your text goes |
+|---|---|---|
+| Lexmend hosted | A free account <Badge color="gray" size="sm">Coming soon</Badge>. Uses credits. | To Lexmend's service. |
+| Your own key (OpenAI, Anthropic, Gemini or OpenRouter) | An API key from that provider. | To that provider, not through Lexmend. |
+| Local model (such as Ollama or LM Studio) | The model app running on your computer. | Stays on your computer. |
+| Custom endpoint | The address of any OpenAI-compatible server, such as a company gateway. | To that server. |
+
+Results depend on the model. Smaller local models can miss mistakes or change your meaning, so check fixes before you accept them.
+
+Lexmend never switches from a local model to a cloud one by itself. If your local model is off, the Mac app and the browser extension ask before sending your text to a cloud model.
+
+See [How credits work](/start/credits) for what uses them and when they renew.
+
+With Lexmend hosted you may first be asked to confirm your email address. When more than one **Quality** option is offered, you can pick one in **Settings → Model**. You can rate hosted replies with 👍 or 👎.
+
+In the Mac app and the browser extension you can also pick a different model for rewrites.
+
+## Use a model on your computer
+
+Lexmend has built-in choices for **Ollama** and **LM Studio**. Any other OpenAI-compatible server works through **Custom endpoint**.
+
+| App | Built-in address |
+|---|---|
+| Ollama | `http://localhost:11434/v1` |
+| LM Studio | `http://localhost:1234/v1` |
+| Custom endpoint | Your server's address, usually ending in `/v1` |
+
+Change the address if your app uses a different one.
+
+### Ollama
+
+1. Install [Ollama](https://ollama.com) and open it.
+2. Download a model, for example:
+
+   ```bash
+   ollama pull gemma4:e4b
+   ```
+
+3. In Lexmend, open **Settings → Model**, choose **Ollama** and pick the model.
+
+The Mac app and the browser extension need nothing else when Ollama runs on the same computer. For the web app, see [Let the web app reach your model](#let-the-web-app-reach-your-model).
+
+### LM Studio
+
+1. Install [LM Studio](https://lmstudio.ai) and download a model in it.
+2. Open the **Developer** tab and turn on **Start server**. If you prefer the terminal, run `lms server start`.
+3. In Lexmend, open **Settings → Model**, choose **LM Studio** and pick the model.
+
+The Mac app and the browser extension need nothing else when LM Studio runs on the same computer. For the web app, see [Let the web app reach your model](#let-the-web-app-reach-your-model).
+
+If you turn on **Require Authentication** in LM Studio, enter its token as the API key in the Mac app or the browser extension. To use LM Studio with the web app, leave it off.
+
+### Other local servers
+
+1. Start your server with its OpenAI-compatible API.
+2. In Lexmend, open **Settings → Model**, choose **Custom endpoint**, enter the address and pick the model.
+
+### Let the web app reach your model
+
+A web page can use a model on your computer only if the model app allows it. Allow `https://app.lexmend.com`:
+
+- **Ollama:** set `OLLAMA_ORIGINS` to `https://app.lexmend.com`, then quit and reopen Ollama. On a Mac:
+
+  ```bash
+  launchctl setenv OLLAMA_ORIGINS "https://app.lexmend.com"
+  ```
+
+  This lasts until you restart the Mac. On Windows or Linux, set the same environment variable for Ollama.
+- **LM Studio:** on the **Developer** tab, open **Server Settings** and turn on **Enable CORS**, or run `lms server start --cors`. This lets other websites you visit reach the server too, so turn it off when you do not need it.
+- **Other servers:** turn on their CORS setting for `https://app.lexmend.com`.
+
+If your browser asks whether the site may connect to apps on your computer, allow it.
+
+### Check the connection
+
+For Ollama and LM Studio, a green dot means the app is answering and a red dot means it is not. The web app also tells you when the app is running but blocking the site.

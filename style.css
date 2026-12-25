@@ -1,0 +1,37 @@
+/* Compact footer, with the light/dark switch only in the top bar. Mintlify's own label is left as it renders. */
+#footer > div {
+  gap: 1.25rem;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+#footer div:has(> [data-testid^="mode-switch-"]) {
+  display: none;
+}
+
+/* "Lexmend" once: the row's "© Lexmend" stands in for the footer logo. */
+#footer a:has(> img.nav-logo) {
+  display: none;
+}
+
+#footer div:has(> a > img.nav-logo) {
+  display: none;
+}
+
+/* "Coming soon" is a quieter label than "Pro". */
+html:root span[data-nav-tag="Coming soon"] {
+  color: #55605b !important;
+  background-color: rgb(127 127 127 / 0.14) !important;
+}
+
+html.dark:root span[data-nav-tag="Coming soon"] {
+  color: #bcc5c1 !important;
+}
+
+/* Guide pictures: natural size or smaller, never enlarged, all framed the same way. */
+img.shot {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid rgb(127 127 127 / 0.3);
+  border-radius: 12px;
+}

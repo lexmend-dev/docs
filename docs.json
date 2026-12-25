@@ -1,0 +1,177 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Lexmend Docs",
+  "colors": {
+    "primary": "#1d7a5f",
+    "light": "#bfe8d8",
+    "dark": "#1d7a5f"
+  },
+  "favicon": "/favicon.png",
+  "banner": {
+    "content": "Lexmend is in early access, and the apps and new accounts are not open yet. [Join the waiting list](https://www.lexmend.com/#join)."
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Home",
+        "pages": [
+          "index"
+        ]
+      },
+      {
+        "group": "Get started",
+        "pages": [
+          "start/overview",
+          "start/account",
+          "start/models",
+          "start/credits"
+        ]
+      },
+      {
+        "group": "Tutorials",
+        "pages": [
+          {
+            "group": "Fix and rewrite",
+            "pages": [
+              "tutorials/fix-an-email",
+              "tutorials/fix-a-chat-message",
+              "tutorials/shorten-a-long-message",
+              "tutorials/write-in-your-own-language"
+            ]
+          },
+          {
+            "group": "Tone and readers",
+            "pages": [
+              "tutorials/soften-a-blunt-message",
+              "tutorials/ask-your-manager",
+              "tutorials/tell-a-client-bad-news",
+              "tutorials/ask-a-professor"
+            ]
+          },
+          {
+            "group": "Longer writing",
+            "pages": [
+              "tutorials/draft-and-check-a-longer-text",
+              "tutorials/fix-your-own-draft"
+            ]
+          },
+          {
+            "group": "Ask Lexmend",
+            "pages": [
+              "tutorials/ask-what-to-work-on",
+              "tutorials/choose-between-two-words",
+              "tutorials/ask-before-you-write"
+            ]
+          },
+          {
+            "group": "Practise your mistakes",
+            "pages": [
+              "tutorials/practise-past-mistakes",
+              "tutorials/drill-mixed-up-words"
+            ]
+          },
+          {
+            "group": "Vocabulary",
+            "pages": [
+              "tutorials/stronger-words",
+              "tutorials/save-a-new-word"
+            ]
+          },
+          {
+            "group": "Rehearse and review",
+            "pages": [
+              "tutorials/rehearse-an-interview",
+              "tutorials/see-your-progress"
+            ]
+          },
+          {
+            "group": "Pro",
+            "pages": [
+              "tutorials/coaching-report",
+              "tutorials/exam-coach"
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Apps",
+        "pages": [
+          "apps/chrome",
+          "apps/mac",
+          "apps/web"
+        ]
+      },
+      {
+        "group": "Writing",
+        "pages": [
+          "writing/fixes",
+          "writing/write",
+          "writing/tone",
+          "writing/languages",
+          "writing/quiet"
+        ]
+      },
+      {
+        "group": "Learning",
+        "pages": [
+          "learning/ask",
+          "learning/topics",
+          "learning/progress",
+          "learning/practice",
+          "learning/grammar",
+          "learning/practice-chat",
+          "learning/words"
+        ]
+      },
+      {
+        "group": "Pro",
+        "pages": [
+          "pro/coaching-report",
+          "pro/exam-coach"
+        ]
+      },
+      {
+        "group": "Help",
+        "pages": [
+          "help/troubleshooting",
+          "help/your-data"
+        ]
+      }
+    ]
+  },
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg",
+    "href": "https://www.lexmend.com"
+  },
+  "footer": {
+    "links": [
+      {
+        "items": [
+          {
+            "label": "© Lexmend",
+            "href": "https://www.lexmend.com"
+          },
+          {
+            "label": "Website",
+            "href": "https://www.lexmend.com"
+          },
+          {
+            "label": "Privacy",
+            "href": "https://www.lexmend.com/privacy"
+          },
+          {
+            "label": "Support",
+            "href": "mailto:support@lexmend.com"
+          }
+        ]
+      }
+    ]
+  },
+  "seo": {
+    "metatags": {
+      "canonical": "https://www.lexmend.com/docs"
+    }
+  }
+}

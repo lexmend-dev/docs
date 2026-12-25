@@ -99,6 +99,7 @@
         "pages": [
           "apps/chrome",
           "apps/mac",
+          "apps/windows",
           "apps/web"
         ]
       },

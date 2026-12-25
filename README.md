@@ -67,6 +67,7 @@ Every push or merge to `main` publishes; nothing in `.github/` does the publishi
 
 Don't push to `main`: open a pull request and add it to the merge queue (**Merge when ready**). Only the
 Mintlify app, which publishes edits from its editor, pushes there directly.
+[CONTRIBUTING.md](CONTRIBUTING.md) says how to commit and what a public pull request may say.
 
 `.github/workflows/check.yml` runs `npm run check` on every pull request, merge queue entry and push to `main`. On a pull
 request (not in the queue) it also screenshots the changed pages: open the run and download **docs-preview**.

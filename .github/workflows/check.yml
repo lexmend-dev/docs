@@ -3,6 +3,7 @@
 name: Docs check
 on:
   pull_request:
+    types: [opened, synchronize, reopened, edited]
   # The merge queue waits for this check on the merged result.
   merge_group:
   push:
@@ -29,6 +30,12 @@ jobs:
         with:
           node-version-file: .nvmrc
       - run: npm run check
+        # The commits this run adds; a pull request's own head, not the trial merge GitHub checks out.
+        env:
+          CHECK_BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
+          CHECK_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
 
       - name: Start the preview
         if: github.event_name == 'pull_request'

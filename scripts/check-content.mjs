@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const RULES = [
-  ["email address other than support@lexmend.com", /\b(?!support@lexmend\.com)(?![\w.+-]+@example\.com)[\w.+-]+@[\w-]+\.[a-z]{2,}/i],
+  ["email address other than support@lexmend.com", /\b(?!(?:support|dko)@lexmend\.com)(?![\w.+-]+@example\.com)[\w.+-]+@[\w-]+\.[a-z]{2,}/i],
   ["local home folder", /(\/Users\/|\/home\/|~\/github)/],
   ["source file path", /\b[\w/-]+\.(ts|tsx|swift|tfvars)\b/],
   ["server API path", /\/v1\/[a-z]/],

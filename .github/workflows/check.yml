@@ -1,8 +1,10 @@
-# Checks pull requests and pushes to main. Publishing is not done here: Mintlify's
+# Checks pull requests, the merge queue and pushes to main. Publishing is not done here: Mintlify's
 # GitHub app publishes main by itself.
 name: Docs check
 on:
   pull_request:
+  # The merge queue waits for this check on the merged result.
+  merge_group:
   push:
     branches: [main]
 

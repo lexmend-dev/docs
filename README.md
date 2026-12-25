@@ -20,6 +20,22 @@ Search does not work in the local preview unless you run `npx mint login`; it wo
 - A change in the app that alters what a user sees needs the matching page changed here.
 - Add a new page to the menu in `docs.json`.
 
+## Languages
+
+A page about a feature that depends on the language says so in one line under its title, from
+`snippets/works-in.mdx`, not in the side menu. Change the list of languages there.
+
+```mdx
+import { WorksInAll } from "/snippets/works-in.mdx";
+
+<WorksInAll but="The tone check is English only." />
+```
+
+- `WorksInAll`: English and the beta languages. `but` names a part that is narrower.
+- `WorksInEnglish`: English only.
+- `OtherLanguagesBeta`: on [Other languages](writing/languages.mdx).
+- Pages where language makes no difference (account, credits, installing) have no line.
+
 ## Pictures
 
 Every picture is taken from the real app with made-up text and a made-up account, in light and dark, at 2×.

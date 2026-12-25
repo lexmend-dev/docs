@@ -10,14 +10,16 @@ const SHARED = ["docs.json", "style.css"];
 const LIMIT = 30;
 
 // Page files to show for the changed files: changed pages, pages using a changed
-// picture, and the home page when the menu or the styles change.
+// picture or snippet, and the home page when the menu or the styles change.
 export function pagesFor(changed, pages, read) {
   const show = new Set();
+  // Snippets are not pages of their own: show the pages that use them.
+  const real = pages.filter((p) => !p.startsWith("snippets/"));
   for (const file of changed) {
-    if (pages.includes(file)) show.add(file);
+    if (real.includes(file)) show.add(file);
     else if (SHARED.includes(file)) show.add("index.mdx");
-    else if (/^(images|logo)\//.test(file)) {
-      for (const page of pages) if (read(page).includes(`/${file}`)) show.add(page);
+    else if (/^(images|logo|snippets)\//.test(file)) {
+      for (const page of real) if (read(page).includes(`/${file}`)) show.add(page);
     }
   }
   return [...show].sort();

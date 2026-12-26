@@ -4,3 +4,4 @@ This repository is public. Before any change, read [CONTRIBUTING.md](CONTRIBUTIN
 sign-off, public text, secrets and checks.
 
 Agents working for the maintainer commit and sign off as `dkolmd <dko@lexmend.com>`.
+Never push to `main`.

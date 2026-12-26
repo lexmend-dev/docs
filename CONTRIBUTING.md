@@ -4,7 +4,7 @@ This repository is public, so everything in it and around it can be read by anyo
 
 ## Changes
 
-- One pull request per change. Never push to `main`; pull requests merge through the merge queue.
+- One pull request per change. Pull requests merge through the merge queue.
 - Titles of commits and pull requests follow [Conventional Commits](https://www.conventionalcommits.org), such as `docs: describe the theme button`.
 
 ## Sign-off

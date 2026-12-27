@@ -86,7 +86,7 @@
             ]
           },
           {
-            "group": "Pro",
+            "group": "Coaching",
             "pages": [
               "tutorials/coaching-report",
               "tutorials/exam-coach"
@@ -126,7 +126,7 @@
         ]
       },
       {
-        "group": "Pro",
+        "group": "Coaching",
         "pages": [
           "pro/coaching-report",
           "pro/exam-coach"

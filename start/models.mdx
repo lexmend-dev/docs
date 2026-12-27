@@ -1,9 +1,9 @@
 ---
 title: Choose an AI model
-description: Lexmend hosted, your own API key, or a model that runs on your computer.
+description: Lexmend hosted, your own API key, or a local model or your own server.
 ---
 
-Choose in **Settings → Model**. You have three kinds of choice.
+Choose in **Settings → Model**. The web app, the browser extension and the Mac app offer the same three choices: **Lexmend hosted**, **Your own API key** and **Local or own server**.
 
 <img className="shot block dark:hidden" src="/images/start/model-window-light.png" width="1040" height="650" alt="Settings, Model, with a local model chosen" />
 <img className="shot hidden dark:block" src="/images/start/model-window-dark.png" width="1040" height="650" alt="Settings, Model, with a local model chosen" />
@@ -12,12 +12,11 @@ Choose in **Settings → Model**. You have three kinds of choice.
 |---|---|---|
 | Lexmend hosted | A free account <Badge color="gray" size="sm">Coming soon</Badge>. Uses credits. | To Lexmend's service. |
 | Your own key (OpenAI, Anthropic, Gemini or OpenRouter) | An API key from that provider. | To that provider, not through Lexmend. |
-| Local model (such as Ollama or LM Studio) | The model app running on your computer. | Stays on your computer. |
-| Custom endpoint | The address of any OpenAI-compatible server, such as a company gateway. | To that server. |
+| Local or own server (Ollama, LM Studio or a custom endpoint) | A model app on your computer, or a server you can reach. | To that computer or server. It stays on your computer only when the model runs there. |
 
 Results depend on the model. Smaller local models can miss mistakes or change your meaning, so check fixes before you accept them.
 
-Lexmend never switches from a local model to a cloud one by itself for checks and rewrites. If your local model is off, the Mac app and the browser extension ask before sending your text to a cloud model.
+Lexmend never switches from your local model or server to a cloud one by itself for checks and rewrites. If your local model is off, the Mac app and the browser extension ask before sending your text to a cloud model.
 
 ## What always uses Lexmend hosted
 
@@ -37,7 +36,7 @@ With Lexmend hosted you may first be asked to confirm your email address. When m
 
 In the Mac app and the browser extension you can also pick a different model for rewrites.
 
-## Use a model on your computer
+## Use a local model or your own server
 
 Lexmend has built-in choices for **Ollama** and **LM Studio**. Any other OpenAI-compatible server works through **Custom endpoint**.
 
@@ -47,7 +46,9 @@ Lexmend has built-in choices for **Ollama** and **LM Studio**. Any other OpenAI-
 | LM Studio | `http://localhost:1234/v1` |
 | Custom endpoint | Your server's address, usually ending in `/v1` |
 
-Change the address if your app uses a different one.
+Change the address if your app uses a different one. To use Ollama or LM Studio on another computer, enter that computer's address.
+
+The web app can reach another computer only over `https`. For a plain `http` address, use the browser extension or the Mac app.
 
 ### Ollama
 
@@ -58,7 +59,7 @@ Change the address if your app uses a different one.
    ollama pull gemma4:e4b
    ```
 
-3. In Lexmend, open **Settings → Model**, choose **Ollama** and pick the model.
+3. In Lexmend, open **Settings → Model**. Choose **Local or own server** and click **Connect** next to Ollama. Then pick the model.
 
 The Mac app and the browser extension need nothing else when Ollama runs on the same computer. For the web app, see [Let the web app reach your model](#let-the-web-app-reach-your-model).
 
@@ -66,7 +67,7 @@ The Mac app and the browser extension need nothing else when Ollama runs on the 
 
 1. Install [LM Studio](https://lmstudio.ai) and download a model in it.
 2. Open the **Developer** tab and turn on **Start server**. If you prefer the terminal, run `lms server start`.
-3. In Lexmend, open **Settings → Model**, choose **LM Studio** and pick the model.
+3. In Lexmend, open **Settings → Model**. Choose **Local or own server**, then LM Studio, and click **Connect**. Then pick the model.
 
 The Mac app and the browser extension need nothing else when LM Studio runs on the same computer. For the web app, see [Let the web app reach your model](#let-the-web-app-reach-your-model).
 
@@ -75,7 +76,7 @@ If you turn on **Require Authentication** in LM Studio, enter its token as the A
 ### Other local servers
 
 1. Start your server with its OpenAI-compatible API.
-2. In Lexmend, open **Settings → Model**, choose **Custom endpoint**, enter the address and pick the model.
+2. In Lexmend, open **Settings → Model**, choose **Local or own server**, then **Custom endpoint**, enter the address and pick the model. If the server is on your computer or home network, click **Connect** first.
 
 ### Let the web app reach your model
 
@@ -91,7 +92,7 @@ A web page can use a model on your computer only if the model app allows it. All
 - **LM Studio:** on the **Developer** tab, open **Server Settings** and turn on **Enable CORS**, or run `lms server start --cors`. This lets other websites you visit reach the server too, so turn it off when you do not need it.
 - **Other servers:** turn on their CORS setting for `https://app.lexmend.com`.
 
-If your browser asks whether the site may connect to apps on your computer, allow it.
+Lexmend contacts a model on your computer only after you click **Connect**, or once you have chosen a model there. If your browser then asks whether the site may connect to apps on your computer, allow it.
 
 ### Check the connection
 

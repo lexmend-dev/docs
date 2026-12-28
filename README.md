@@ -78,6 +78,6 @@ enter `www.lexmend.com/docs`. `www.lexmend.com` must pass `/docs`, `/_mintlify`,
 ([reverse proxy](https://www.mintlify.com/docs/deploy/reverse-proxy)).
 
 When the browser extension is available, update the `banner` in `docs.json` and the "coming soon" wording, and
-restore the install steps on the browser extension page.
+put the store install steps in place of "Try it early" on the browser extension page.
 
 © Lexmend. All rights reserved.

@@ -9,7 +9,7 @@
   },
   "favicon": "/favicon.png",
   "banner": {
-    "content": "Lexmend is in early access, and the apps and new accounts are not open yet. [Join the waiting list](https://www.lexmend.com/#join)."
+    "content": "The web app is open: [start free](https://app.lexmend.com/signup). The browser extension and the Mac and Windows apps are coming soon."
   },
   "navigation": {
     "groups": [

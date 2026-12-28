@@ -77,7 +77,7 @@ enter `www.lexmend.com/docs`. `www.lexmend.com` must pass `/docs`, `/_mintlify`,
 `/.well-known/vercel` through to the Mintlify site
 ([reverse proxy](https://www.mintlify.com/docs/deploy/reverse-proxy)).
 
-At launch, remove the early-access `banner` in `docs.json` and the waiting-list links, and restore the install
-steps on the browser extension page.
+When the browser extension is available, update the `banner` in `docs.json` and the "coming soon" wording, and
+restore the install steps on the browser extension page.
 
 © Lexmend. All rights reserved.

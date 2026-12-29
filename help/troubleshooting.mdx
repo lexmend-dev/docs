@@ -5,7 +5,17 @@ description: Common problems and what to try.
 
 ## The Mac app does not check anything
 
-Open **System Settings → Privacy & Security → Accessibility** and turn on Lexmend. If it is already on, turn it off and on again. After an update, macOS may need this.
+Open **System Settings → Privacy & Security** and allow Lexmend on the page for your version:
+
+| macOS | Page |
+|---|---|
+| 27.3 and later | **System & App Protection Override** |
+| 27.0 to 27.2 | **Device Control and Data Access** |
+| 26 and earlier | **Accessibility** |
+
+If it is already allowed, remove it with **−** and add it again (before macOS 27.3, turn it off and on). After an update, macOS may need this.
+
+On macOS 27.3 and later, if underlines show but a fix does not go in, Lexmend was probably added with **Choose Apps**. Remove it with **−**, add it again with **+** and click **Override System Protections**, not the highlighted **Choose Apps**. When a fix does not go in, the box says **Couldn't apply the fix**, copies the fix and offers **Allow every app…**. See [when a fix does not go in](/apps/mac#when-a-fix-does-not-go-in). In an app it is not allowed in, a card offers **Allow every app…** and shows these steps. See [how Lexmend uses this access](/apps/mac#how-lexmend-uses-this-access).
 
 If it still does nothing, check that **Pause Lexmend** and **Off in** that app are not ticked in the menu bar. In browsers, the browser extension does the checking unless you change it in **Settings → Apps**.
 

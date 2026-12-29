@@ -1,15 +1,16 @@
 ---
 title: Lexmend for Mac
 sidebarTitle: "Mac app"
-tag: "Coming soon"
 description: A menu bar app that gives you feedback as you write on your Mac.
 ---
 
 The Mac app checks your writing in other Mac apps, so you can fix it where you write it.
 
-The Mac app is coming soon. It will need macOS 14 or later.
+It needs macOS 14 or later on a Mac with Apple silicon (M1 or later). It does not run on Intel Macs.
 
-The [download page](https://www.lexmend.com/download) shows when you can get it.
+## Install
+
+Get it from the [download page](https://www.lexmend.com/download). Open the file, drag Lexmend to **Applications** and open it. It updates itself. Your history and settings are kept when you replace the app with a newer one.
 
 <img className="shot block dark:hidden" src="/images/apps/mac-write-window-light.png" width="1040" height="650" alt="The Lexmend Mac window on Write, with four mistakes underlined in an email" />
 <img className="shot hidden dark:block" src="/images/apps/mac-write-window-dark.png" width="1040" height="650" alt="The Lexmend Mac window on Write, with four mistakes underlined in an email" />
@@ -18,11 +19,49 @@ The [download page](https://www.lexmend.com/download) shows when you can get it.
 
 A welcome window takes you through three steps:
 
-1. **Allow Accessibility**, so Lexmend can read and fix the text field you are typing in. It is in **System Settings → Privacy & Security → Accessibility**.
+1. **Allow Accessibility**, so Lexmend can read and fix the text field you are typing in. Allow Lexmend in **System Settings → Privacy & Security**, on the page for your version:
+
+   | macOS | Page |
+   |---|---|
+   | 27.3 and later | **System & App Protection Override** |
+   | 27.0 to 27.2 | **Device Control and Data Access** |
+   | 26 and earlier | **Accessibility** |
+
+   On macOS 27.3 and later there is no on/off switch. Add only Lexmend to the list with **+**. When macOS asks, click **Override System Protections**, not the highlighted **Choose Apps**. Under **Choose Apps**, macOS drops the typing Lexmend uses to put fixes in, even in an app set to **Always**. If Lexmend is already in the list, remove it with **−** and add it again.
+
 2. **Choose a model.** See [Choose an AI model](/start/models).
 3. **Try it** in an app such as Notes or Mail.
 
 The same window has the **Share anonymous usage data** switch. See [Your data](/help/your-data#anonymous-usage-data).
+
+## How Lexmend uses this access
+
+macOS calls this broad access, and it is: an app allowed this way can read what other apps show and act in them. Lexmend reads the text you are writing and changes it only when you accept a fix or ask for a change. It doesn't click buttons, delete your files, change your Mac's settings or record your screen.
+
+**What it reads**
+
+- The text field you are typing in, or the text you select.
+- The labels and buttons around that field, so it can leave password and card fields alone and keep its icon off them. In a web page it also reads the page's address, to stay out of the Lexmend web app.
+- It doesn't check password, card or one-time code fields, or search and launcher bars. It doesn't check terminals as you type: there it works only on text you select and ask it to rewrite.
+
+**What it writes**
+
+It puts in the fixes and rewrites you accept, and takes one out again if you undo it. In some apps it uses the clipboard to copy or paste, then puts your clipboard back.
+
+**Where your text goes**
+
+- With a model on your Mac, checking happens on your Mac.
+- With a cloud model, your text goes to the provider you chose. Before it checks as you type in an app, Lexmend asks you for that app. With Lexmend hosted, your text passes through the Lexmend server to our AI provider. A model on your own server gets your text too.
+- With **Learn from my edits** on (in **Settings → Writing**), some of your past corrections go with a rewrite as examples.
+- Your corrections, with the original and corrected text, are saved in history on your Mac. When you are signed in, they are also saved to your account. See [Your data](/help/your-data).
+
+**Diagnostic log**
+
+A diagnostic log is off unless someone turns it on with a Terminal command. While it is on, it writes what Lexmend did to `~/Library/Logs/Lexmend.log` on your Mac: which app was in front, positions, lengths and results, not the text you typed or the fixes. If the app crashes, it writes the error's name and where it happened to the same file. Lexmend doesn't send that file anywhere.
+
+**Removing access**
+
+In **System Settings → Privacy & Security**, on the page for your version of macOS, you can remove access at any time: select Lexmend and click **−**, or before macOS 27.3 turn it off.
 
 ## Use it
 
@@ -47,6 +86,12 @@ A box is checked only after you type in it, so a document you are only reading s
 In browsers, the browser extension does the checking by default. You can change this in **Settings → Apps**.
 
 With a cloud model, Lexmend asks once for each app before it sends text from it.
+
+## When a fix does not go in
+
+The box says **Couldn't apply the fix** and copies the fix, so you can paste it with **⌘V**. If it asks you to select the original text first, do that before you paste. The message stays until you dismiss it, click elsewhere or switch apps.
+
+On macOS 27.3 and later it also offers **Allow every app…**, which shows the steps beside System Settings. See [First launch](#first-launch).
 
 ## Menu bar
 

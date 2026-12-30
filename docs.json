@@ -9,7 +9,7 @@
   },
   "favicon": "/favicon.png",
   "banner": {
-    "content": "The web app is open: [start free](https://app.lexmend.com/signup). The browser extension and the Mac and Windows apps are coming soon."
+    "content": "The web app is open: [start free](https://app.lexmend.com/signup). The [browser extension](https://chromewebstore.google.com/detail/boklndmijapebnkjicfhgimfaiipnkhc) is in the Chrome Web Store. The [Mac app](https://www.lexmend.com/download) is ready to download, and the Windows app is coming soon."
   },
   "navigation": {
     "groups": [

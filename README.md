@@ -31,9 +31,9 @@ import { WorksInAll } from "/snippets/works-in.mdx";
 <WorksInAll but="The tone check is English only." />
 ```
 
-- `WorksInAll`: English and the beta languages. `but` names a part that is narrower.
+- `WorksInAll`: every language Lexmend checks. `but` names a part that is narrower.
 - `WorksInEnglish`: English only.
-- `OtherLanguagesBeta`: on [Other languages](writing/languages.mdx).
+- `WorksInLearning`: English, Spanish, French, German, Chinese, Japanese, Korean, Italian and Portuguese, for Practice and Practice chat.
 - Pages where language makes no difference (account, credits, installing) have no line.
 
 ## Pictures

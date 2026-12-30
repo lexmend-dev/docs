@@ -33,7 +33,7 @@ import { WorksInAll } from "/snippets/works-in.mdx";
 
 - `WorksInAll`: every language Lexmend checks. `but` names a part that is narrower.
 - `WorksInEnglish`: English only.
-- `WorksInSix`: English, Spanish, French, German, Chinese and Japanese, for Practice and Practice chat.
+- `WorksInLearning`: English, Spanish, French, German, Chinese, Japanese, Korean, Italian and Portuguese, for Practice and Practice chat.
 - Pages where language makes no difference (account, credits, installing) have no line.
 
 ## Pictures
